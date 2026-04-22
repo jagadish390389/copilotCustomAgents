@@ -1,0 +1,15 @@
+export type ErrorCode = "VALIDATION_ERROR" | "FORBIDDEN" | "NOT_FOUND";
+
+export class ApiError extends Error {
+  public readonly status: number;
+  public readonly code: ErrorCode;
+  public readonly details?: unknown;
+
+  constructor(status: number, code: ErrorCode, message: string, details?: unknown) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.code = code;
+    this.details = details;
+  }
+}
